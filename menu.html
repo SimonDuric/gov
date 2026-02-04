@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8" />
+<title>Mega Menu</title>
+<style>
+body {
+  margin: 0;
+  font-family: Segoe UI, Arial, sans-serif;
+}
+
+.mega-nav {
+  display: flex;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.mega-item {
+  position: relative;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mega-dropdown {
+  display: none;
+  position: absolute;
+  top: 36px;
+  left: 0;
+  width: 800px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.15);
+  z-index: 9999;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mega-item:hover .mega-dropdown {
+  display: grid;
+}
+
+.mega-column h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.mega-column a {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  padding: 4px 0;
+}
+</style>
+</head>
+
+<body>
+<nav class="mega-nav">
+  <div class="mega-item">
+    Telefonija
+    <div class="mega-dropdown">
+      <div class="mega-column">
+        <h4>Mobiteli</h4>
+        <a href="#">Apple</a>
+        <a href="#">Samsung</a>
+        <a href="#">Xiaomi</a>
+      </div>
+      <div class="mega-column">
+        <h4>Dodatki</h4>
+        <a href="#">Oviti</a>
+        <a href="#">Polnilci</a>
+        <a href="#">Kabli</a>
+      </div>
+      <div class="mega-column">
+        <h4>Powerbanki</h4>
+        <a href="#">Prenosne baterije</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega-item">Računalništvo</div>
+  <div class="mega-item">Gaming</div>
+</nav>
+</body>
+</html>
