@@ -3,87 +3,187 @@
 <head>
 <meta charset="UTF-8" />
 <title>Mega Menu</title>
+
 <style>
+:root {
+  --bg: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #2563eb;
+}
+
 body {
-  height: 420px;
   margin: 0;
   font-family: Segoe UI, Arial, sans-serif;
+  background: var(--bg);
 }
 
+/* ===== TOP NAV ===== */
 .mega-nav {
   display: flex;
-  gap: 24px;
-  padding: 12px 24px;
-  background: #fff;
-  border-bottom: 1px solid #eee;
+  gap: 32px;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
 }
 
-.mega-item {
-  position: relative;
+.mega-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 600;
   cursor: pointer;
+  color: var(--text);
 }
 
+.mega-trigger::after {
+  content: "▾";
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mega-trigger.active {
+  color: var(--accent);
+}
+
+/* ===== DROPDOWN ===== */
 .mega-dropdown {
   display: none;
   position: absolute;
-  top: 36px;
   left: 0;
-  width: 800px;
-  background: #fff;
-  padding: 24px;
-  box-shadow: 0 10px 40px rgba(0,0,0,.15);
-  z-index: 9999;
-
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  top: 56px;
+  width: 100%;
+  background: white;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 20px 40px rgba(0,0,0,.12);
+  padding: 32px 64px;
+  z-index: 999;
 }
 
-.mega-item:hover .mega-dropdown {
+.mega-dropdown.open {
   display: grid;
 }
 
-.mega-column h4 {
-  margin-bottom: 8px;
+/* ===== GRID ===== */
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.mega-col h4 {
   font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text);
 }
 
-.mega-column a {
+.mega-col a {
   display: block;
   text-decoration: none;
-  color: #333;
+  color: var(--muted);
+  font-size: 14px;
   padding: 4px 0;
+}
+
+.mega-col a:hover {
+  color: var(--accent);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 900px) {
+  .mega-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mega-nav {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mega-dropdown {
+    position: static;
+    box-shadow: none;
+    padding: 24px;
+  }
+
+  .mega-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <nav class="mega-nav">
-  <div class="mega-item">
-    Telefonija
-    <div class="mega-dropdown">
-      <div class="mega-column">
-        <h4>Mobiteli</h4>
-        <a href="#">Apple</a>
-        <a href="#">Samsung</a>
-        <a href="#">Xiaomi</a>
-      </div>
-      <div class="mega-column">
-        <h4>Dodatki</h4>
-        <a href="#">Oviti</a>
-        <a href="#">Polnilci</a>
-        <a href="#">Kabli</a>
-      </div>
-      <div class="mega-column">
-        <h4>Powerbanki</h4>
-        <a href="#">Prenosne baterije</a>
-      </div>
+  <div class="mega-trigger" data-menu="telefonija">Telefonija</div>
+  <div class="mega-trigger">Računalništvo</div>
+  <div class="mega-trigger">Gaming</div>
+</nav>
+
+<div class="mega-dropdown" id="telefonija">
+  <div class="mega-grid">
+    <div class="mega-col">
+      <h4>Mobiteli</h4>
+      <a href="#">Apple</a>
+      <a href="#">Samsung</a>
+      <a href="#">Xiaomi</a>
+      <a href="#">Ostali</a>
+    </div>
+
+    <div class="mega-col">
+      <h4>Dodatki</h4>
+      <a href="#">Oviti</a>
+      <a href="#">Polnilci</a>
+      <a href="#">Kabli</a>
+      <a href="#">Nosilci</a>
+    </div>
+
+    <div class="mega-col">
+      <h4>Prenosna energija</h4>
+      <a href="#">Powerbanki</a>
+      <a href="#">Brezžični polnilci</a>
+    </div>
+
+    <div class="mega-col">
+      <h4>Servis</h4>
+      <a href="#">Zaščitna stekla</a>
+      <a href="#">Menjava baterij</a>
     </div>
   </div>
+</div>
 
-  <div class="mega-item">Računalništvo</div>
-  <div class="mega-item">Gaming</div>
-</nav>
+<script>
+const triggers = document.querySelectorAll('.mega-trigger');
+const dropdowns = document.querySelectorAll('.mega-dropdown');
+
+triggers.forEach(trigger => {
+  trigger.addEventListener('click', e => {
+    const target = trigger.dataset.menu;
+
+    triggers.forEach(t => t.classList.remove('active'));
+    dropdowns.forEach(d => d.classList.remove('open'));
+
+    if (target) {
+      trigger.classList.add('active');
+      document.getElementById(target).classList.add('open');
+    }
+
+    e.stopPropagation();
+  });
+});
+
+document.addEventListener('click', () => {
+  triggers.forEach(t => t.classList.remove('active'));
+  dropdowns.forEach(d => d.classList.remove('open'));
+});
+</script>
+
 </body>
 </html>
